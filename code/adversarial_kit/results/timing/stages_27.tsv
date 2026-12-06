@@ -1,0 +1,52 @@
+2610677	mkdir -p build
+80287444	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O0 benchmark/bench.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/bench_O0
+197723818	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O3 benchmark/bench.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/bench_O3
+456937253	./build/bench_O0 | tee build/O0.log
+217795532	./build/bench_O3 > build/O3.log
+3225033	a=$(grep TRACE_SHA256 build/O0.log); b=$(grep TRACE_SHA256 build/O3.log); \  if [ "$a" = "$b" ]; then echo "BIT-EXACT: -O0 == -O3 ($a)"; else echo "MISMATCH"; e
+83094495	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O0 benchmark/multiaxis.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/ma_O0
+201520184	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O3 benchmark/multiaxis.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/ma_O3
+2013820283	./build/ma_O0 > build/ma_O0.log; ./build/ma_O3 > build/ma_O3.log; cat build/ma_O0.log
+4053753	a=$(grep MULTI_TRACE build/ma_O0.log); b=$(grep MULTI_TRACE build/ma_O3.log); \  [ "$a" = "$b" ] && grep -q "RESULT PASS" build/ma_O0.log && echo "MULTIAXIS BIT
+127026833	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O0 benchmark/wad128_test.c core/wad18.c core/wad128.c core/sha256.c breakthrough/r3.c breakthrough/r
+329141160	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O3 benchmark/wad128_test.c core/wad18.c core/wad128.c core/sha256.c breakthrough/r3.c breakthrough/r
+1483402619	./build/w128_O0 > build/w128_O0.log; ./build/w128_O3 > build/w128_O3.log; cat build/w128_O0.log
+4239738	a=$(grep WAD128_TRACE build/w128_O0.log); b=$(grep WAD128_TRACE build/w128_O3.log); \  [ "$a" = "$b" ] && grep -q "RESULT PASS" build/w128_O0.log && echo "WAD12
+189839187	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad128_oracle.c core/wad18.c core/wad128.c -o build/oracle
+231722608	./build/oracle | tee build/oracle.log; grep -q "PASS\|SKIPPED" build/oracle.log
+205379825	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad128_bigoracle.c core/wad18.c core/wad128.c -o build/bigoracle
+437677605	./build/bigoracle | tee build/bigoracle.log; grep -q "PASS" build/bigoracle.log
+115141351	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad18_boundary.c core/wad18.c -o build/boundary
+4198518	./build/boundary | tee build/boundary.log; grep -q "PASS" build/boundary.log
+217557950	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad128_boundary.c core/wad18.c core/wad128.c -o build/boundary128
+193247545	./build/boundary128 | tee build/boundary128.log; grep -q "PASS" build/boundary128.log
+147534726	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/r3_audit.c breakthrough/r3.c core/wad18.c -o build/r3audit
+1242934192	./build/r3audit | tee build/r3audit.log; grep -q "PASS" build/r3audit.log
+22042331702	sh tools/mutate.sh > build/mutate.log; rc=$?; cat build/mutate.log; exit $rc
+161105117	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 -DWAD_TEST_COUNTERS benchmark/div_equiv.c core/wad18.c -o build/div_equiv
+3841195209	./build/div_equiv > build/divequiv.log; rc=$?; cat build/divequiv.log; exit $rc
+172496610	for f in core/wad18.c core/wad128.c breakthrough/r3.c breakthrough/r3_128.c; do \   cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 -ffreestandin
+4181420	bad=$(nm -u build/emb_*.o | grep -E "malloc|calloc|realloc|free|printf|memcpy|memset|memmove|strlen" || true); \  [ -z "$bad" ] && echo "EMBEDDED GATE PASS: fre
+145501362	for f in core/wad18.c core/wad128.c breakthrough/r3.c breakthrough/r3_128.c; do \   cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 -DWAD_NO_GLOB
+3934710	bad=$(nm build/ng_*.o | grep -E " [bBdD] " || true); \  [ -z "$bad" ] && echo "REENTRANT GATE PASS: -DWAD_NO_GLOBALS objects (wad18, wad128, r3, r3_128) have no
+4086439	size build/emb_*.o | awk 'NR>1{print "embedded_text_bytes " $6 ": " $1}' >> build/embedded.log; cat build/embedded.log
+252587929	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 -pthread benchmark/reentrant_test.c core/wad18.c core/wad128.c breakthrough/r3.c breakthrough/r3_
+197734278	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 -pthread -DWAD_NO_GLOBALS benchmark/reentrant_test.c core/wad18.c core/wad128.c breakthrough/r3.c
+2974918155	./build/reentrant > build/reentrant.log; rc=$?; ./build/reentrant_ng >> build/reentrant.log; rc2=$?; cat build/reentrant.log; [ $rc = 0 ] && [ $rc2 = 0 ]
+135446972	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/claims_math.c core/wad18.c breakthrough/r3.c -o build/claims_math -lm
+20221150	./build/claims_math > build/claims_math.log; rc=$?; cat build/claims_math.log; exit $rc
+2646141274	for v in "O0:-O0" "O3:-O3" "fma:-O3 -ffp-contract=fast -march=native" "fast:-O3 -ffast-math" "fastfma:-O3 -ffast-math -ffp-contract=fast -march=native -funroll-
+11381461	w=$(cat build/fb_*.log | grep -h WAD_TRACE | sort -u | wc -l); d=$(cat build/fb_*.log | grep -h DOUBLE_TRACE | sort -u | wc -l); \  echo "FLOATBASE builds=5 dis
+105735621	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/osc.c core/wad18.c -o build/osc -lm
+1288392582	for s in -14 -7 0 2; do ./build/osc $s x | grep -E "SUMMARY|RATIO"; done > build/osc.log; cat build/osc.log
+8100203	for s in -14 -7 0; do grep "amp=2^$s " build/osc.log | grep -q "wad_overflow=0" || { echo "OSC GATE FAIL: unexpected overflow at amp 2^$s"; exit 1; }; done; \  
+2206065	mkdir -p build
+170018096	cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/sens.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/sens
+83503568	rm -rf build/s2; sh benchmark/sens.sh build/sens build/s2
+2334650	diff -r sweep_data build/s2 && echo "SENS: regenerated results byte-identical to stored results"
+3552781376	sh tools/tamper_test.sh > build/tamper.log; rc=$?; cat build/tamper.log; exit $rc
+601009620	sh tools/claims_selftest.sh > build/claimstest.log; rc=$?; cat build/claimstest.log; [ $rc = 0 ] || exit $rc
+154774043	sh tools/check_claims.sh > build/claims.log; rc=$?; cat build/claims.log; sh tools/check_claims.sh --md > CLAIMS.md; exit $rc
+1359561	echo "ALL GATES PASS"
+355226559	sh tools/verify_ledger.sh
+1434022	echo "CAPSULE VERIFIED 100%"
