@@ -1,0 +1,46 @@
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O0 benchmark/bench.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/bench_O0
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O3 benchmark/bench.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/bench_O3
+R3 design: w=4000000000000 s=4000000000000000 a=3996000000000000 c=3996000000000000000 (wad)
+CERT C1 feasible  s^2>=4w*1e18 (exact 128b): PASS
+CERT C2 minimal   (s-1)^2<4w*1e18 (exact 128b): PASS
+CERT C3 stability 0<a<=1 => det in [0,1): PASS
+CERT C4 free decay 20000 cycles: min x=126, no overshoot beyond 1e-12 and final |x|<1e-9: PASS
+CERT C5 saturation/overflow flag clear: PASS
+cycles=1000000 final x=8076733064379 v=-6690157055679 max|x|=57314939747486
+TRACE_SHA256 a0fa0ff49103dcb6906f83ed17b0ce343659f306a5275efe1c265dc233afff93
+RESULT ALL CERTIFICATE CHECKS PASS
+BIT-EXACT: -O0 == -O3 (TRACE_SHA256 a0fa0ff49103dcb6906f83ed17b0ce343659f306a5275efe1c265dc233afff93)
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O0 benchmark/multiaxis.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/ma_O0
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O3 benchmark/multiaxis.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/ma_O3
+axis0 m=1000000000000000000 k=4000000000000000000 c=3996000000000000000 cert=PASS
+axis1 m=2000000000000000000 k=9000000000000000000 c=8476281374238572000 cert=PASS
+axis2 m=500000000000000000 k=1000000000000000000 c=1413213562373095000 cert=PASS
+axis0 free-decay min_x=126 final_x=126 PASS
+axis1 free-decay min_x=139 final_x=139 PASS
+axis2 free-decay min_x=14936102 final_x=14936102 PASS
+overflow=PASS
+MULTI_TRACE_SHA256 2beba6d310b4f7540cc7038b014be9c2c3a4a6cabff614566e79487ca16812b1
+RESULT PASS
+MULTIAXIS BIT-EXACT O0==O3
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O0 benchmark/wad128_test.c core/wad18.c core/wad128.c core/sha256.c breakthrough/r3.c breakthrough/r3_128.c -o build/w128_O0
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O3 benchmark/wad128_test.c core/wad18.c core/wad128.c core/sha256.c breakthrough/r3.c breakthrough/r3_128.c -o build/w128_O3
+T1 differential vs wad64: compared=710229 skipped_64bit_overflow=86536 mismatches=0 PASS
+T2 beyond-int64 exact (12.0, 12/4=3): PASS
+T3 R3-128 cert: domain=1 feas=1 min=1 range=1; c fits int64=0 (must be 0): PASS
+T3 free decay k=400: min_x=19 PASS
+T3 overflow=PASS
+WAD128_TRACE_SHA256 e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca
+RESULT PASS
+WAD128 BIT-EXACT O0==O3
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad128_oracle.c core/wad18.c core/wad128.c -o build/oracle
+ORACLE vs native __int128: mul=300000 div=297631 addsub=300000 mismatches=0 PASS
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad128_bigoracle.c core/wad18.c core/wad128.c -o build/bigoracle
+BIGORACLE (32-bit-limb bignum): random=120008 ties=40000 mismatches=0 PASS
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad18_boundary.c core/wad18.c -o build/boundary
+MISMATCH op=M a=1 b=500000000000000000 got=0/0 want=1/0
+MISMATCH op=M a=1 b=-500000000000000000 got=0/0 want=-1/0
+MISMATCH op=M a=-1 b=500000000000000000 got=0/0 want=-1/0
+MISMATCH op=M a=-1 b=-500000000000000000 got=0/0 want=1/0
+MISMATCH op=M a=9223372036854775807 b=500000000000000000 got=4611686018427387903/0 want=4611686018427387904/0
+BOUNDARY set=87 cases=30276 sub_b_int64_min_cases=87 mismatches=172 FAIL
+make: *** [Makefile:68: boundary] Error 1
