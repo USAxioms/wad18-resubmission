@@ -1,0 +1,50 @@
+{
+ "seed": 20260601,
+ "n_total": 1498222,
+ "n_mismatch": 0,
+ "vectors_sha256": "e2357f78e25664c1267b3f4ed474e916b30a3fa9f5bc59df5b48a1ab7748604b",
+ "driver_output_sha256": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f",
+ "by_class": {
+  "exhaustive_small_w": {
+   "n": 1048577,
+   "mismatch": 0
+  },
+  "boundary_w": {
+   "n": 256,
+   "mismatch": 0
+  },
+  "square_neighbour_w": {
+   "n": 150000,
+   "mismatch": 0
+  },
+  "random_w": {
+   "n": 50000,
+   "mismatch": 0
+  },
+  "w_above_quarter": {
+   "n": 25000,
+   "mismatch": 0
+  },
+  "design_special": {
+   "n": 24389,
+   "mismatch": 0
+  },
+  "design_typical": {
+   "n": 50000,
+   "mismatch": 0
+  },
+  "design_w_near_quarter": {
+   "n": 50000,
+   "mismatch": 0
+  },
+  "design_w_0.25_to_1": {
+   "n": 50000,
+   "mismatch": 0
+  },
+  "design_random": {
+   "n": 50000,
+   "mismatch": 0
+  }
+ },
+ "first_mismatches": []
+}

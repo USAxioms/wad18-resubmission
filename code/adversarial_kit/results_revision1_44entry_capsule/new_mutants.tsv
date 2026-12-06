@@ -1,0 +1,17 @@
+id	description	capsule_gate	independent_oracle	oracle_summary
+S01_sub128_min_regression	restore the original w128_sub_f(a,MIN128) behaviour	gate:killed	oracle:killed	total=306400 mismatches=1633 vectors_sha256=ba8547235878ca75 out_sha256=48d6b292cbef4886
+S02_sub128_min_pos_no_ovf	no flag for a>=0, b=MIN128	gate:killed	oracle:killed	total=306400 mismatches=1746 vectors_sha256=ba8547235878ca75 out_sha256=c3aec8dfc676e289
+S03_sub128_clear_wrong_bit	a+2^127 computed by clearing bit 126 instead of 127	gate:killed	oracle:killed	total=306400 mismatches=1633 vectors_sha256=ba8547235878ca75 out_sha256=33fca53661259d49
+S04_finish128_neg_sat_sign	mul/div negative saturation returns +MAX	gate:killed	oracle:killed	total=306400 mismatches=5188 vectors_sha256=ba8547235878ca75 out_sha256=c353dc6519e26633
+S05_add128_neg_sat_sign	add negative overflow saturates to +MAX	gate:killed	oracle:killed	total=306400 mismatches=11514 vectors_sha256=ba8547235878ca75 out_sha256=9746e5f793d80350
+S06_div128_zero_sign	x/0 with x<0 returns +MAX	gate:killed	oracle:killed	total=306400 mismatches=225 vectors_sha256=ba8547235878ca75 out_sha256=bec2fe807e63be12
+S07_finish128_range_2_126	mul/div saturate when |q| >= 2^126	gate:killed	oracle:killed	total=306400 mismatches=12853 vectors_sha256=ba8547235878ca75 out_sha256=bf0d3040a056e29f
+R01_r3_hi_cap_regression	restore bisection range hi=1e18	gate:killed	oracle:killed	total=1285722 mismatches=60683 vectors_sha256=92541c4bdaac1a39 out_sha256=9d7dccdcac8bddba
+R02_r3_w0_guard_removed	remove the w==0 guard	gate:killed	oracle:killed	total=1285722 mismatches=26310 vectors_sha256=92541c4bdaac1a39 out_sha256=fbe6d08edd14e2b4
+R03_r3_pred_strict	predicate s^2 > target instead of >=	gate:killed	oracle:killed	total=1285722 mismatches=62913 vectors_sha256=92541c4bdaac1a39 out_sha256=4f321bf920d31e28
+R04_r3_refine_base_lo	bisection returns lo instead of hi	gate:killed	oracle:killed	total=1285722 mismatches=1259412 vectors_sha256=92541c4bdaac1a39 out_sha256=da5907c9d7970d57
+R05_r3_tgt_scale	target 2wS instead of 4wS	gate:killed	oracle:killed	total=1285722 mismatches=1259412 vectors_sha256=92541c4bdaac1a39 out_sha256=ca33556688f66685
+R06_r3_a_sub_swapped	a = w - s instead of s - w	gate:killed	oracle:killed	total=1285722 mismatches=99269 vectors_sha256=92541c4bdaac1a39 out_sha256=0bca14610efb403e
+R07_r3_range_bound	ok_range upper bound strict	gate:killed	oracle:killed	total=1285722 mismatches=131 vectors_sha256=92541c4bdaac1a39 out_sha256=068b13a23a45baad
+R08_r3_ok_feas_inverted	ok_feas inverted	gate:killed	oracle:killed	total=1285722 mismatches=124389 vectors_sha256=92541c4bdaac1a39 out_sha256=0eb0c8416341d1cb
+R09_r3_ok_min_wrap_regression	ok_min wraps for s==0	gate:killed	oracle:killed	total=1285722 mismatches=25087 vectors_sha256=92541c4bdaac1a39 out_sha256=d62a1bc104931962
