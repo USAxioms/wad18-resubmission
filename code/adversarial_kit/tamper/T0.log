@@ -1,0 +1,179 @@
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O0 benchmark/bench.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/bench_O0
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O3 benchmark/bench.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/bench_O3
+R3 design: w=4000000000000 s=4000000000000000 a=3996000000000000 c=3996000000000000000 (wad)
+CERT C1 feasible  s^2>=4w*1e18 (exact 128b): PASS
+CERT C2 minimal   (s-1)^2<4w*1e18 (exact 128b): PASS
+CERT C3 stability 0<a<=1 => det in [0,1): PASS
+CERT C4 free decay 20000 cycles: min x=125, no overshoot beyond 1e-12 and final |x|<1e-9: PASS
+CERT C5 saturation/overflow flag clear: PASS
+cycles=1000000 final x=8076733064379 v=-6690157055679 max|x|=57314939747487
+TRACE_SHA256 efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8
+RESULT ALL CERTIFICATE CHECKS PASS
+BIT-EXACT: -O0 == -O3 (TRACE_SHA256 efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8)
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O0 benchmark/multiaxis.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/ma_O0
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O3 benchmark/multiaxis.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/ma_O3
+axis0 m=1000000000000000000 k=4000000000000000000 c=3996000000000000000 cert=PASS
+axis1 m=2000000000000000000 k=9000000000000000000 c=8476281374238572000 cert=PASS
+axis2 m=500000000000000000 k=1000000000000000000 c=1413213562373096000 cert=PASS
+axis0 free-decay min_x=125 final_x=125 PASS
+axis1 free-decay min_x=138 final_x=138 PASS
+axis2 free-decay min_x=14936102 final_x=14936102 PASS
+overflow=PASS
+MULTI_TRACE_SHA256 0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a
+RESULT PASS
+MULTIAXIS BIT-EXACT O0==O3
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O0 benchmark/wad128_test.c core/wad18.c core/wad128.c core/sha256.c breakthrough/r3.c breakthrough/r3_128.c -o build/w128_O0
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O3 benchmark/wad128_test.c core/wad18.c core/wad128.c core/sha256.c breakthrough/r3.c breakthrough/r3_128.c -o build/w128_O3
+T1 differential vs wad64: compared=710229 skipped_64bit_overflow=86536 mismatches=0 PASS
+T2 beyond-int64 exact (12.0, 12/4=3): PASS
+T3 R3-128 cert: domain=1 feas=1 min=1 range=1; c fits int64=0 (must be 0): PASS
+T3 free decay k=400: min_x=19 PASS
+T3 overflow=PASS
+WAD128_TRACE_SHA256 e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca
+RESULT PASS
+WAD128 BIT-EXACT O0==O3
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad128_oracle.c core/wad18.c core/wad128.c -o build/oracle
+ORACLE vs native __int128: mul=300000 div=297631 addsub=300000 mismatches=0 PASS
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad128_bigoracle.c core/wad18.c core/wad128.c -o build/bigoracle
+BIGORACLE (32-bit-limb bignum): random=120008 ties=40000 mismatches=0 PASS
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad18_boundary.c core/wad18.c -o build/boundary
+BOUNDARY set=87 cases=30276 sub_b_int64_min_cases=87 mismatches=0 PASS
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/wad128_boundary.c core/wad18.c core/wad128.c -o build/boundary128
+BOUNDARY128 set=180 cases=129600 sub_b_int128_min_cases=180 mismatches=0 PASS
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/r3_audit.c breakthrough/r3.c core/wad18.c -o build/r3audit
+R3 AUDIT min_s cases=1848853 (above_quarter=100000) design cases=20002 mismatches=0 design_mismatches=0 PASS
+MUTANT rounding_tie: killed
+MUTANT negation_carry: killed
+MUTANT mul256_c1_p1lo: killed
+MUTANT mul256_c1_p2lo: killed
+MUTANT mul256_c2_plus_c1: killed
+MUTANT udiv_top_off_by_one: killed
+MUTANT udiv_qbit_index: killed
+MUTANT div64_tie: killed
+MUTANT div64_short_skip_top: killed
+MUTANT div64_drop_qhat_test: killed
+MUTANT div64_no_normalize: killed
+MUTANT div64_remainder_shift: killed
+MUTANT sub_min_regression: killed
+MUTANT sub_min_pos_no_ovf: killed
+MUTANT finish_neg_sat_sign: killed
+MUTANT add_neg_sat_sign: killed
+MUTANT add_pos_sat_max_minus1: killed
+MUTANT flag_div_zero_not_set: killed
+MUTANT flag_add_overflow_lost: killed
+MUTANT flag_finish_lost: killed
+MUTANT flag_callee_clears: killed
+MUTANT flag128_finish_lost: killed
+MUTANT flag128_div_zero_lost: killed
+MUTANT sub128_min_regression: killed
+MUTANT sub128_min_pos_no_ovf: killed
+MUTANT sub128_clear_wrong_bit: killed
+MUTANT finish128_neg_sat_sign: killed
+MUTANT add128_neg_sat_sign: killed
+MUTANT div128_zero_sign: killed
+MUTANT finish128_range_2_126: killed
+MUTANT r3_hi_cap_regression: killed
+MUTANT r3_w0_guard_removed: killed
+MUTANT r3_pred_strict: killed
+MUTANT r3_refine_base_lo: killed
+MUTANT r3_tgt_scale: killed
+MUTANT r3_a_sub_swapped: killed
+MUTANT r3_range_bound: killed
+MUTANT r3_ok_feas_inverted: killed
+MUTANT r3_ok_min_wrap_regression: killed
+MUTATION GATE PASS
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 -DWAD_TEST_COUNTERS benchmark/div_equiv.c core/wad18.c -o build/div_equiv
+DIVEQUIV cases=11924590 mismatches=0 negsub_hits=0 PASS
+EMBEDDED GATE PASS: freestanding compile, no libc/heap symbols
+REENTRANT GATE PASS: -DWAD_NO_GLOBALS objects (wad18, wad128, r3, r3_128) have no .data/.bss symbols
+embedded_text_bytes build/emb_r3.o: 1131
+embedded_text_bytes build/emb_r3_128.o: 791
+embedded_text_bytes build/emb_wad128.o: 2681
+embedded_text_bytes build/emb_wad18.o: 2006
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 -pthread benchmark/reentrant_test.c core/wad18.c core/wad128.c breakthrough/r3.c breakthrough/r3_128.c -o build/reentrant
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 -pthread -DWAD_NO_GLOBALS benchmark/reentrant_test.c core/wad18.c core/wad128.c breakthrough/r3.c breakthrough/r3_128.c -o build/reentrant_ng
+REENTRANT TEST wrapper_mismatch64=0 wrapper_mismatch128_r3=0 threads=8 rounds=3 thread_mismatch=0 flag_isolation_violations=0 flag_unit_failures=0 RESULT PASS
+REENTRANT TEST wrapper_mismatch64=0 wrapper_mismatch128_r3=0 threads=8 rounds=3 thread_mismatch=0 flag_isolation_violations=0 flag_unit_failures=0 RESULT PASS
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/claims_math.c core/wad18.c breakthrough/r3.c -o build/claims_math -lm
+CLAIMS_MATH identity_fail=0 plants=15864 cert_failures=0 range_failures=0 closed_form_outside_derived_bound=0 RESULT PASS
+REPORT max_dev_vs_closed_form=1.072e-11 max_dev_over_bound=4.631e-01 (host libm; not hashed)
+FLOATBASE builds=5 distinct_WAD_hashes=1 distinct_double_hashes=4
+REF long double: max_abs_err_double=1.758e-19 max_abs_err_wad=2.977e-17
+max_abs_diff_double_vs_wad=2.980e-17 rms_diff=7.291e-18 max_abs_x=5.731e-05
+FLOATBASE GATE PASS (WAD invariant across builds)
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/osc.c core/wad18.c -o build/osc -lm
+SUMMARY amp=2^-14 cycles=2000000 max_err_x: wad=1.858e-15 double=1.226e-18 | max_err_E: wad=8.991e-20 double=3.560e-22 | wad_overflow=0
+RATIO double/wad: x=0.00 E=0.00
+SUMMARY amp=2^-7 cycles=2000000 max_err_x: wad=2.125e-15 double=1.569e-16 | max_err_E: wad=4.542e-18 double=5.833e-18 | wad_overflow=0
+RATIO double/wad: x=0.07 E=1.28
+SUMMARY amp=2^0 cycles=2000000 max_err_x: wad=2.177e-15 double=2.008e-14 | max_err_E: wad=6.459e-16 double=9.557e-14 | wad_overflow=0
+RATIO double/wad: x=9.22 E=147.97
+SUMMARY amp=2^2 cycles=2000000 max_err_x: wad=7.092e+00 double=8.032e-14 | max_err_E: wad=5.780e+00 double=1.529e-12 | wad_overflow=1
+RATIO double/wad: x=0.00 E=0.00
+OSC GATE PASS (in-range clean; out-of-range loudly flagged)
+cc -std=c99 -Wall -Wextra -pedantic -Werror -fno-fast-math -O2 benchmark/sens.c core/wad18.c core/sha256.c breakthrough/r3.c -o build/sens
+SENS: regenerated results byte-identical to stored results
+TAMPER T0_untouched: ok (expected pass)
+TAMPER T1_edit_source: ok (expected fail)
+TAMPER T2_edit_run_log: ok (expected fail)
+TAMPER T3_edit_old_entry: ok (expected fail)
+TAMPER T4_hand_append: ok (expected fail)
+TAMPER T5_edit_evidence_text: ok (expected fail)
+TAMPER T6_edit_sens_result: ok (expected fail)
+TAMPER T7_edit_old_number: ok (expected fail)
+TAMPER T8_delete_old_entry: ok (expected fail)
+TAMPER GATE PASS
+CLAIMSTEST C0_untouched: ok (expected pass)
+CLAIMSTEST C1_dep_on_unverified: ok (expected fail)
+CLAIMSTEST C2_undefined_dependency: ok (expected fail)
+CLAIMSTEST C3_failing_evidence: ok (expected fail)
+CLAIMSTEST C4_verified_without_cmd: ok (expected fail)
+CLAIMSTEST C5_cycle: ok (expected fail)
+CLAIMSTEST C6_refuted_not_reproduced: ok (expected fail)
+CLAIMS SELFTEST PASS
+CLAIM A1 status=axiom evidence=n/a roots= via=
+CLAIM A2 status=axiom evidence=n/a roots= via=
+CLAIM A3 status=axiom evidence=n/a roots= via=
+CLAIM A4 status=axiom evidence=n/a roots= via=
+CLAIM A5 status=axiom evidence=n/a roots= via=
+CLAIM A6 status=axiom evidence=n/a roots= via=
+CLAIM A7 status=axiom evidence=n/a roots= via=
+CLAIM A8 status=axiom evidence=n/a roots= via=
+CLAIM M1 status=verified evidence=PASS roots=A1,A7 via=
+CLAIM M2 status=verified evidence=PASS roots=A1,A7 via=M1
+CLAIM M3 status=verified evidence=PASS roots=A1,A6,A2,A8 via=E6,E5
+CLAIM M4 status=verified evidence=PASS roots=A1,A6,A2,A8,A7 via=E6,M1,E5,M3
+CLAIM E1 status=verified evidence=PASS roots=A1,A2,A8,A3 via=
+CLAIM E2 status=verified evidence=PASS roots=A1,A2,A8,A3 via=
+CLAIM E3 status=verified evidence=PASS roots=A1,A2,A8,A3 via=
+CLAIM E4 status=verified evidence=PASS roots=A1,A2,A8 via=
+CLAIM E5 status=verified evidence=PASS roots=A6,A2,A8 via=
+CLAIM E6 status=verified evidence=PASS roots=A6,A2,A8 via=
+CLAIM E7 status=verified evidence=PASS roots=A6,A2,A8 via=E6,E8,E5
+CLAIM E8 status=verified evidence=PASS roots=A6,A2,A8 via=
+CLAIM E9 status=verified evidence=PASS roots=A1,A2,A3 via=
+CLAIM E10 status=verified evidence=PASS roots=A2,A3 via=
+CLAIM E11 status=verified evidence=PASS roots=A1,A2,A3 via=
+CLAIM E12 status=verified evidence=PASS roots=A6,A2,A8 via=
+CLAIM E13 status=verified evidence=PASS roots=A6,A2,A8 via=
+CLAIM E14 status=verified evidence=PASS roots=A2,A5 via=
+CLAIM E15 status=verified evidence=PASS roots=A8,A4,A5 via=
+CLAIM E16 status=verified evidence=PASS roots=A1,A2,A3 via=
+CLAIM E17 status=verified evidence=PASS roots=A1,A2,A7 via=M1,M2
+CLAIM E18 status=verified evidence=PASS roots=A8,A5 via=
+CLAIM E19 status=verified evidence=PASS roots=A1,A6,A2,A8,A3,A5 via=E6,E7,E8,E5
+CLAIM E20 status=verified evidence=PASS roots=A1,A6,A2,A8 via=
+CLAIM E21 status=verified evidence=PASS roots=A1,A6,A2,A8 via=
+CLAIM E22 status=verified evidence=PASS roots=A1,A6,A2,A8 via=E6,E5,M3
+CLAIM N1 status=refuted evidence=PASS roots= via=
+CLAIM N2 status=refuted evidence=PASS roots= via=
+CLAIM U1 status=unverified evidence=n/a roots= via=
+CLAIM U2 status=unverified evidence=n/a roots= via=
+CLAIM U3 status=unverified evidence=n/a roots= via=
+CLAIM U4 status=unverified evidence=n/a roots= via=
+CLAIM X1 status=not_claimed evidence=n/a roots= via=
+CLAIM X2 status=not_implemented evidence=n/a roots= via=
+CLAIMS verified=26 refuted=2 unverified=4 not_claimed=1 not_implemented=1 axioms=8 evidence_failing=0 dag_ok=true
+ALL GATES PASS
+ledger entries=45 chain_ok=true latest_src_hash_matches=true
+CAPSULE VERIFIED 100%
