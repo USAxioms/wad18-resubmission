@@ -1,0 +1,90 @@
+{
+ "seed": 20260601,
+ "n_total": 731146,
+ "n_mismatch": 0,
+ "vectors_sha256": "d302eed6adca53be05cef70d88fe9a0da646b213a693d3d82d20782d6840f7dd",
+ "driver_output_sha256": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+ "by_class_op": {
+  "special_x_special|A": {
+   "n": 7569,
+   "mismatch": 0,
+   "ovf_expected": 332
+  },
+  "special_x_special|S": {
+   "n": 7569,
+   "mismatch": 0,
+   "ovf_expected": 332
+  },
+  "special_x_special|M": {
+   "n": 7569,
+   "mismatch": 0,
+   "ovf_expected": 56
+  },
+  "special_x_special|D": {
+   "n": 7569,
+   "mismatch": 0,
+   "ovf_expected": 3541
+  },
+  "zero_nearzero_div|D": {
+   "n": 435,
+   "mismatch": 0,
+   "ovf_expected": 405
+  },
+  "zero_nearzero_mul|M": {
+   "n": 435,
+   "mismatch": 0,
+   "ovf_expected": 0
+  },
+  "tie_mul|M": {
+   "n": 50000,
+   "mismatch": 0,
+   "ovf_expected": 0
+  },
+  "tie_div|D": {
+   "n": 50000,
+   "mismatch": 0,
+   "ovf_expected": 0
+  },
+  "near_ovf_mul|M": {
+   "n": 100000,
+   "mismatch": 0,
+   "ovf_expected": 36774
+  },
+  "near_ovf_div|D": {
+   "n": 50000,
+   "mismatch": 0,
+   "ovf_expected": 25154
+  },
+  "near_ovf_add|S": {
+   "n": 25017,
+   "mismatch": 0,
+   "ovf_expected": 5422
+  },
+  "near_ovf_add|A": {
+   "n": 24983,
+   "mismatch": 0,
+   "ovf_expected": 5382
+  },
+  "random_bitlen|A": {
+   "n": 100129,
+   "mismatch": 0,
+   "ovf_expected": 24
+  },
+  "random_bitlen|D": {
+   "n": 99864,
+   "mismatch": 0,
+   "ovf_expected": 45376
+  },
+  "random_bitlen|M": {
+   "n": 100356,
+   "mismatch": 0,
+   "ovf_expected": 56
+  },
+  "random_bitlen|S": {
+   "n": 99651,
+   "mismatch": 0,
+   "ovf_expected": 13
+  }
+ },
+ "first_mismatches": []
+}

@@ -1,0 +1,90 @@
+{
+ "seed": 20260601,
+ "n_total": 831400,
+ "n_mismatch": 0,
+ "vectors_sha256": "7ee214aa33b550b5b1d5c216d322564fea6361762475592b3ab7cd15830a45fc",
+ "driver_output_sha256": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+ "by_class_op": {
+  "special_x_special|A": {
+   "n": 32400,
+   "mismatch": 0,
+   "ovf_expected": 729
+  },
+  "special_x_special|S": {
+   "n": 32400,
+   "mismatch": 0,
+   "ovf_expected": 721
+  },
+  "special_x_special|M": {
+   "n": 32400,
+   "mismatch": 0,
+   "ovf_expected": 4893
+  },
+  "special_x_special|D": {
+   "n": 32400,
+   "mismatch": 0,
+   "ovf_expected": 3454
+  },
+  "zero_nearzero_div|D": {
+   "n": 900,
+   "mismatch": 0,
+   "ovf_expected": 500
+  },
+  "zero_nearzero_mul|M": {
+   "n": 900,
+   "mismatch": 0,
+   "ovf_expected": 0
+  },
+  "tie_mul|M": {
+   "n": 50000,
+   "mismatch": 0,
+   "ovf_expected": 0
+  },
+  "tie_div|D": {
+   "n": 50000,
+   "mismatch": 0,
+   "ovf_expected": 0
+  },
+  "near_overflow|A": {
+   "n": 100000,
+   "mismatch": 0,
+   "ovf_expected": 43642
+  },
+  "near_overflow|S": {
+   "n": 100000,
+   "mismatch": 0,
+   "ovf_expected": 43748
+  },
+  "near_overflow|M": {
+   "n": 100000,
+   "mismatch": 0,
+   "ovf_expected": 2138
+  },
+  "near_overflow|D": {
+   "n": 100000,
+   "mismatch": 0,
+   "ovf_expected": 0
+  },
+  "random|S": {
+   "n": 49830,
+   "mismatch": 0,
+   "ovf_expected": 1
+  },
+  "random|D": {
+   "n": 49938,
+   "mismatch": 0,
+   "ovf_expected": 6144
+  },
+  "random|M": {
+   "n": 50125,
+   "mismatch": 0,
+   "ovf_expected": 6545
+  },
+  "random|A": {
+   "n": 50107,
+   "mismatch": 0,
+   "ovf_expected": 0
+  }
+ },
+ "first_mismatches": []
+}

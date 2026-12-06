@@ -1,0 +1,6 @@
+mutant	original_capsule_128bit_gates(wad128,oracle,bigoracle,reentrant)	independent_oracle128
+S00_pristine_original (real defect: w128_sub_f(a,MIN128))	survived	killed
+S04_finish128_neg_sat_sign	survived	killed
+S05_add128_neg_sat_sign	survived	killed
+S06_div128_zero_sign	survived	killed
+S07_finish128_range_2_126	killed	killed
