@@ -1,0 +1,22 @@
+metadata_version: 1
+name: An Artifact-Centered Verification Environment for Integer-Exact Fixed-Point
+  Computation
+description: ​The WAD-18 Deterministic Fixed-Point Control and Verification Kernel
+  is a fixed-point arithmetic kernel and verification harness aimed at
+  control-style computations. This software capsule
+  implements the Russell Unified Axiomatic Stack, creating a foundational execution
+  environment where numerical output is checked by gates, an independent exact oracle and a hash-chained ledger. Integer-only arithmetic avoids
+  the build-dependent rounding of IEEE-754 floating point (measured across the tested builds only; other
+  architectures are not measured).
+  U.S. Patent Application No. 19/383,582
+tags:
+- Fixed-Point Determinism
+- Zero-Heap Architecture
+- WAD-18 Fixed-Point Math
+- SHA-256 Ledger of Evidence
+- Machine-Verifiable Law
+- ​Bit-identical across tested builds
+authors:
+- name: Michael Aaron Russell
+  affiliations:
+  - name: Foundation for Aligned Intelligence Truth and Humanity (FAITH)
