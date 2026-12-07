@@ -9,7 +9,26 @@ echo "WAD-18 COMPUTE CAPSULE"
 echo "Full Verification Pipeline"
 echo "=========================================="
 
+# Environment record (not part of the hashed source set): lets any run, e.g. in the Code Ocean image, document where it ran.
+echo "---------- environment ----------"
+echo "date_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "compiler=$( (cc --version 2>&1 || true) | head -1)"
+echo "gcc=$( (gcc --version 2>&1 || true) | head -1)"
+echo "uname=$(uname -a)"
+echo "arch=$(uname -m)"
+if [ -r /etc/os-release ]; then ( . /etc/os-release; echo "os=${PRETTY_NAME:-unknown}" ); fi
+if command -v lscpu >/dev/null 2>&1; then
+  { lscpu 2>/dev/null | grep -E 'Model name|^CPU\(s\)|Hypervisor' | sed -e 's/  */ /g' -e 's/^/cpu: /'; } || true
+fi
+echo "python3=$( (python3 --version 2>&1 || true) | head -1)"
+echo "source_set_hash=$(sh tools/srchash.sh)"
+echo "ledger_head_sha256=$(tail -n1 ledger.jsonl | sha256sum | cut -d' ' -f1)"
+echo "---------------------------------"
+
+START=$(date +%s)
 make verify
+END=$(date +%s)
+echo "verify_wall_seconds=$((END-START))"
 
 echo "=========================================="
 echo "WAD-18 VERIFICATION COMPLETED"
