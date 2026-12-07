@@ -1,0 +1,68 @@
+{
+ "n": 30,
+ "total_sd_s": 0.5183020022315581,
+ "total_cv_pct": 1.1019730455235746,
+ "drift_slope_s_per_run": -0.0235274749721914,
+ "drift_pearson_r": -0.39961638317921355,
+ "runs_beyond_2sd": [
+  [
+   6,
+   48.2
+  ],
+  [
+   22,
+   45.77
+  ]
+ ],
+ "sd_without_max_run_s": 0.47767500339351626,
+ "stages_ranked_by_variance_share": [
+  {
+   "stage": "mutation",
+   "median_s": 21.908033661,
+   "sd_s": 0.3007010493285586,
+   "cov_share_of_total_variance": 0.5121403142990558
+  },
+  {
+   "stage": "tamper_selftest",
+   "median_s": 3.5340123305,
+   "sd_s": 0.14188941086374535,
+   "cov_share_of_total_variance": 0.13866354897944524
+  },
+  {
+   "stage": "divequiv",
+   "median_s": 3.938547029,
+   "sd_s": 0.05467945822110484,
+   "cov_share_of_total_variance": 0.06938152965545599
+  },
+  {
+   "stage": "multiaxis",
+   "median_s": 2.3015683015,
+   "sd_s": 0.041858656480454864,
+   "cov_share_of_total_variance": 0.04457315740817757
+  },
+  {
+   "stage": "wad128_test",
+   "median_s": 1.9422786715,
+   "sd_s": 0.04380102399487243,
+   "cov_share_of_total_variance": 0.04081586641245881
+  },
+  {
+   "stage": "floatbase",
+   "median_s": 2.6442995590000002,
+   "sd_s": 0.03631235392779062,
+   "cov_share_of_total_variance": 0.04031508819119042
+  },
+  {
+   "stage": "reentrant",
+   "median_s": 3.4275911565,
+   "sd_s": 0.05042592263673334,
+   "cov_share_of_total_variance": 0.034966926614330984
+  },
+  {
+   "stage": "other",
+   "median_s": 2.2614259719999996,
+   "sd_s": 0.03990654124094935,
+   "cov_share_of_total_variance": 0.02606644610673142
+  }
+ ]
+}
