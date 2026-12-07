@@ -1,0 +1,2 @@
+PHASES random=5953126 special_pairs=2352 corners=42 exact_multiples=1969070 biased=4000000 skipped_d0=46874
+DIVEQUIV cases=11924590 mismatches=0 negsub_hits=0 PASS
