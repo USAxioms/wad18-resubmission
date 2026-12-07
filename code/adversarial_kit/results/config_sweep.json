@@ -1,0 +1,139 @@
+{
+ "configs": [
+  "-O0",
+  "-O1",
+  "-O2",
+  "-O3",
+  "-Os",
+  "-Og",
+  "-O3 -march=native",
+  "-O2 -funroll-loops",
+  "-O3 -fno-inline",
+  "-O3 -flto",
+  "-O2 -fwrapv",
+  "-O0 -ftrapv"
+ ],
+ "rows": [
+  {
+   "config": "-O0",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-O1",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-O2",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-O3",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-Os",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-Og",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-O3 -march=native",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-O2 -funroll-loops",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-O3 -fno-inline",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-O3 -flto",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-O2 -fwrapv",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  },
+  {
+   "config": "-O0 -ftrapv",
+   "oscillator": "efc26cf7f93b1e8820af9ccceade9c4d41447b47e1ca1b0f072c85e7b9f628f8",
+   "threeaxis": "0046dcd2fb571f91945658e21a5532f1c68824e72ac19f2a32500f3cef1a801a",
+   "w128": "e5e78cb98e1cae124ca07eefecda2553c0cb852cb6cbda58926bdc9b1b8d69ca",
+   "oracle64": "bdfe148b64d849752aacd5131b092ae3e1721b4bd6ad07b153d6ad1ddd863141",
+   "oracle128": "89aaabac8e7cc95811e20bf6588cecf1da66c37c19d9766d4a3f5435fdb015ff",
+   "r3": "933cb3f3ef883d84e293b63c61768384af50c3197ba5d1757d196878b1c7a44f"
+  }
+ ],
+ "columns_identical_across_all_successful_configs": [
+  "oscillator",
+  "threeaxis",
+  "w128",
+  "oracle64",
+  "oracle128",
+  "r3"
+ ],
+ "recorded_oracle_digests_match": {
+  "oracle64": true,
+  "oracle128": true,
+  "r3": true
+ }
+}

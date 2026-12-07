@@ -1,0 +1,30 @@
+{
+ "nonnegative_vs_ds_math_model": {
+  "M_nonneg": {
+   "compared": 93093,
+   "equal": 74677,
+   "mismatch": 0,
+   "wad_saturated": 18416,
+   "ds_reverts": 0
+  },
+  "D_nonneg": {
+   "compared": 92714,
+   "equal": 53400,
+   "mismatch": 0,
+   "wad_saturated": 37508,
+   "ds_reverts": 1806
+  }
+ },
+ "hypothetical_naive_signed_port_vs_wad18_contract": {
+  "M_signed_negative_result_or_operand": {
+   "compared": 146797,
+   "equal": 62185,
+   "mismatch": 84612
+  },
+  "D_signed_negative_result_or_operand": {
+   "compared": 79992,
+   "equal": 27478,
+   "mismatch": 52514
+  }
+ }
+}

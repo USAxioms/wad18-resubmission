@@ -1,0 +1,54 @@
+{
+ "normalized": {
+  "core/wad18.c": {
+   "A": "4f5145349cf055e13c8e7c7386e8c8831f6121f68a697d58efc3bb72b6a0e1ed",
+   "B": "4f5145349cf055e13c8e7c7386e8c8831f6121f68a697d58efc3bb72b6a0e1ed",
+   "identical": true
+  },
+  "core/wad128.c": {
+   "A": "41ed0a1cabb79d914a17331d3233ee0257e5ea3b1e8c2bee137672139975f01f",
+   "B": "41ed0a1cabb79d914a17331d3233ee0257e5ea3b1e8c2bee137672139975f01f",
+   "identical": true
+  },
+  "core/sha256.c": {
+   "A": "ba6da2b027b51f435303a2fc3eac2f98e8f95aba4028890394c91ed44bbd3123",
+   "B": "ba6da2b027b51f435303a2fc3eac2f98e8f95aba4028890394c91ed44bbd3123",
+   "identical": true
+  },
+  "breakthrough/r3.c": {
+   "A": "3800c1b3b35d2eefd0161e629056d9c2334adb0c8157b1666ee71e1f2960f8fc",
+   "B": "3800c1b3b35d2eefd0161e629056d9c2334adb0c8157b1666ee71e1f2960f8fc",
+   "identical": true
+  },
+  "breakthrough/r3_128.c": {
+   "A": "a0ff08d42109e6bcee7da302354805110f8a8b8ead2113626979ead03835fbc4",
+   "B": "a0ff08d42109e6bcee7da302354805110f8a8b8ead2113626979ead03835fbc4",
+   "identical": true
+  },
+  "bench_O3 binary": {
+   "A": "b04ffdc3b0e87e1924f887b4c2d728f6cf18abd72977e66ddf83db3a4955b7d7",
+   "B": "b04ffdc3b0e87e1924f887b4c2d728f6cf18abd72977e66ddf83db3a4955b7d7",
+   "identical": true
+  }
+ },
+ "control_with_debug_paths": {
+  "core/wad18.c": {
+   "identical": false
+  },
+  "core/wad128.c": {
+   "identical": false
+  },
+  "core/sha256.c": {
+   "identical": false
+  },
+  "breakthrough/r3.c": {
+   "identical": false
+  },
+  "breakthrough/r3_128.c": {
+   "identical": false
+  },
+  "bench_O3 binary": {
+   "identical": false
+  }
+ }
+}

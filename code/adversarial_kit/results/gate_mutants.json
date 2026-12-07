@@ -1,0 +1,275 @@
+[
+ {
+  "name": "rounding_tie",
+  "runner": "run",
+  "file": "core/wad128.c",
+  "sed": "s|if(u128_cmp(r,t)>=0)|if(u128_cmp(r,t)>0)|",
+  "outcome": "killed"
+ },
+ {
+  "name": "negation_carry",
+  "runner": "run",
+  "file": "core/wad128.c",
+  "sed": "s|a.hi=~a.hi+(a.lo==0u?1u:0u);|a.hi=~a.hi;|",
+  "outcome": "killed"
+ },
+ {
+  "name": "mul256_c1_p1lo",
+  "runner": "run",
+  "file": "core/wad128.c",
+  "sed": "s|t=p0.hi; s=t+p1.lo; if(s<t)c1++;|t=p0.hi; s=t+p1.lo;|",
+  "outcome": "killed"
+ },
+ {
+  "name": "mul256_c1_p2lo",
+  "runner": "run",
+  "file": "core/wad128.c",
+  "sed": "s|t=s; s=t+p2.lo; if(s<t)c1++; o\\[1\\]=s;|t=s; s=t+p2.lo; o[1]=s;|",
+  "outcome": "killed"
+ },
+ {
+  "name": "mul256_c2_plus_c1",
+  "runner": "run",
+  "file": "core/wad128.c",
+  "sed": "s|t=s; s=t+c1; if(s<t)c2++; o\\[2\\]=s;|t=s; s=t+c1; o[2]=s;|",
+  "outcome": "killed"
+ },
+ {
+  "name": "udiv_top_off_by_one",
+  "runner": "run",
+  "file": "core/wad128.c",
+  "sed": "s|for(i=top;i>=0;i--){|for(i=top-1;i>=0;i--){|",
+  "outcome": "killed"
+ },
+ {
+  "name": "udiv_qbit_index",
+  "runner": "run",
+  "file": "core/wad128.c",
+  "sed": "s|q\\[i/64\\]\\|=((uint64_t)1u<<(i%64));|q[i/64]\\|=((uint64_t)1u<<((i+1)%64));|",
+  "outcome": "killed"
+ },
+ {
+  "name": "div64_tie",
+  "runner": "runw",
+  "file": "core/wad18.c",
+  "sed": "s|if(rem>=d-rem){ if(++q.lo==0u) q.hi++; }|if(rem>d-rem){ if(++q.lo==0u) q.hi++; }|",
+  "outcome": "killed"
+ },
+ {
+  "name": "div64_short_skip_top",
+  "runner": "runw",
+  "file": "core/wad18.c",
+  "sed": "s|for(i=3;i>=0;i--){ uint64_t cur=(r<<32)\\|u\\[i\\];|for(i=2;i>=0;i--){ uint64_t cur=(r<<32)\\|u[i];|",
+  "outcome": "killed"
+ },
+ {
+  "name": "div64_drop_qhat_test",
+  "runner": "runw",
+  "file": "core/wad18.c",
+  "sed": "s|while(qhat>=0x100000000ULL\\|\\|qhat\\*vn\\[0\\]>((rhat<<32)\\|un\\[j\\]))|while(qhat>=0x100000000ULL)|",
+  "outcome": "killed"
+ },
+ {
+  "name": "div64_no_normalize",
+  "runner": "runw",
+  "file": "core/wad18.c",
+  "sed": "s|un\\[0\\]=u\\[0\\]<<s;|un[0]=u[0];|",
+  "outcome": "killed"
+ },
+ {
+  "name": "div64_remainder_shift",
+  "runner": "runw",
+  "file": "core/wad18.c",
+  "sed": "s|rem=(((uint64_t)un\\[1\\]<<32)\\|un\\[0\\])>>s;|rem=(((uint64_t)un[1]<<32)\\|un[0]);|",
+  "outcome": "killed"
+ },
+ {
+  "name": "sub_min_regression",
+  "runner": "runb",
+  "file": "core/wad18.c",
+  "sed": "s|if(a<0) return (wad_t)((uint64_t)a+0x8000000000000000ULL);||",
+  "outcome": "killed"
+ },
+ {
+  "name": "sub_min_pos_no_ovf",
+  "runner": "runb",
+  "file": "core/wad18.c",
+  "sed": "s|\\*ovf=1; return WMAX;                           /\\* a>=0|return WMAX;                           /* a>=0|",
+  "outcome": "killed"
+ },
+ {
+  "name": "finish_neg_sat_sign",
+  "runner": "runb",
+  "file": "core/wad18.c",
+  "sed": "s|\\*ovf=1; return neg?-WMAX:WMAX; }|*ovf=1; return WMAX; }|",
+  "outcome": "killed"
+ },
+ {
+  "name": "add_neg_sat_sign",
+  "runner": "runb",
+  "file": "core/wad18.c",
+  "sed": "s|return a<0?-WMAX:WMAX; } return r;|return WMAX; } return r;|",
+  "outcome": "killed"
+ },
+ {
+  "name": "add_pos_sat_max_minus1",
+  "runner": "runb",
+  "file": "core/wad18.c",
+  "sed": "s|if(((a^r)\\&(b^r))<0){ \\*ovf=1; return a<0?-WMAX:WMAX; }|if(((a^r)\\&(b^r))<0){ *ovf=1; return a<0?-WMAX:(wad_t)(WMAX-1); }|",
+  "outcome": "killed"
+ },
+ {
+  "name": "flag_div_zero_not_set",
+  "runner": "runr",
+  "file": "core/wad18.c",
+  "sed": "s|if(b==0){ \\*ovf=1; return a<0?-WMAX:WMAX; }|if(b==0){ return a<0?-WMAX:WMAX; }|",
+  "outcome": "killed"
+ },
+ {
+  "name": "flag_add_overflow_lost",
+  "runner": "runr",
+  "file": "core/wad18.c",
+  "sed": "s|if(((a^r)\\&(b^r))<0){ \\*ovf=1;|if(((a^r)\\&(b^r))<0){|",
+  "outcome": "killed"
+ },
+ {
+  "name": "flag_finish_lost",
+  "runner": "runr",
+  "file": "core/wad18.c",
+  "sed": "s|if(q.hi\\|\\|q.lo>(uint64_t)WMAX){ \\*ovf=1;|if(q.hi\\|\\|q.lo>(uint64_t)WMAX){|",
+  "outcome": "killed"
+ },
+ {
+  "name": "flag_callee_clears",
+  "runner": "runr",
+  "file": "core/wad18.c",
+  "sed": "s|wad_t wad_add_f(wad_t a,wad_t b,int \\*ovf){|wad_t wad_add_f(wad_t a,wad_t b,int *ovf){ *ovf=0;|",
+  "outcome": "killed"
+ },
+ {
+  "name": "flag128_finish_lost",
+  "runner": "runr",
+  "file": "core/wad128.c",
+  "sed": "s|if(q\\[2\\]\\|\\|q\\[3\\]\\|\\|(q\\[1\\]>>63)){ \\*ovf=1;|if(q[2]\\|\\|q[3]\\|\\|(q[1]>>63)){|",
+  "outcome": "killed"
+ },
+ {
+  "name": "flag128_div_zero_lost",
+  "runner": "runr",
+  "file": "core/wad128.c",
+  "sed": "s|if(b.hi==0u\\&\\&b.lo==0u){ \\*ovf=1;|if(b.hi==0u\\&\\&b.lo==0u){|",
+  "outcome": "killed"
+ },
+ {
+  "name": "sub128_min_regression",
+  "runner": "runb128",
+  "file": "core/wad128.c",
+  "sed": "s|if(isneg(a)){ a.hi&=0x7FFFFFFFFFFFFFFFULL; return a; }||",
+  "outcome": "killed"
+ },
+ {
+  "name": "sub128_min_pos_no_ovf",
+  "runner": "runb128",
+  "file": "core/wad128.c",
+  "sed": "s|\\*ovf=1; return wmax(0); }                                /\\* a>=0|return wmax(0); }                                /* a>=0|",
+  "outcome": "killed"
+ },
+ {
+  "name": "sub128_clear_wrong_bit",
+  "runner": "runb128",
+  "file": "core/wad128.c",
+  "sed": "s|a.hi&=0x7FFFFFFFFFFFFFFFULL; return a;|a.hi\\&=0xBFFFFFFFFFFFFFFFULL; return a;|",
+  "outcome": "killed"
+ },
+ {
+  "name": "finish128_neg_sat_sign",
+  "runner": "runb128",
+  "file": "core/wad128.c",
+  "sed": "s|if(q\\[2\\]\\|\\|q\\[3\\]\\|\\|(q\\[1\\]>>63)){ \\*ovf=1; return wmax(neg); }|if(q[2]\\|\\|q[3]\\|\\|(q[1]>>63)){ *ovf=1; return wmax(0); }|",
+  "outcome": "killed"
+ },
+ {
+  "name": "add128_neg_sat_sign",
+  "runner": "runb128",
+  "file": "core/wad128.c",
+  "sed": "s|isneg(r)!=isneg(a)){ \\*ovf=1; return wmax(isneg(a)); }|isneg(r)!=isneg(a)){ *ovf=1; return wmax(0); }|",
+  "outcome": "killed"
+ },
+ {
+  "name": "div128_zero_sign",
+  "runner": "runb128",
+  "file": "core/wad128.c",
+  "sed": "s|if(b.hi==0u&&b.lo==0u){ \\*ovf=1; return wmax(isneg(a)); }|if(b.hi==0u\\&\\&b.lo==0u){ *ovf=1; return wmax(0); }|",
+  "outcome": "killed"
+ },
+ {
+  "name": "finish128_range_2_126",
+  "runner": "runb128",
+  "file": "core/wad128.c",
+  "sed": "s|(q\\[1\\]>>63)){ \\*ovf=1; return wmax(neg); }|(q[1]>>62)){ *ovf=1; return wmax(neg); }|",
+  "outcome": "killed"
+ },
+ {
+  "name": "r3_hi_cap_regression",
+  "runner": "runr3",
+  "file": "breakthrough/r3.c",
+  "sed": "s|refine(0u,UINT64_MAX,tgt(w))|refine(0u,(uint64_t)WAD_ONE,tgt(w))|",
+  "outcome": "killed"
+ },
+ {
+  "name": "r3_w0_guard_removed",
+  "runner": "runr3",
+  "file": "breakthrough/r3.c",
+  "sed": "s|return w==0u ? 0u : refine|return refine|",
+  "outcome": "killed"
+ },
+ {
+  "name": "r3_pred_strict",
+  "runner": "runr3",
+  "file": "breakthrough/r3.c",
+  "sed": "s|u128_mul64(s,s),target)>=0|u128_mul64(s,s),target)>0|",
+  "outcome": "killed"
+ },
+ {
+  "name": "r3_refine_base_lo",
+  "runner": "runr3",
+  "file": "breakthrough/r3.c",
+  "sed": "s|if(hi-lo<=1u){ return hi; }|if(hi-lo<=1u){ return lo; }|",
+  "outcome": "killed"
+ },
+ {
+  "name": "r3_tgt_scale",
+  "runner": "runr3",
+  "file": "breakthrough/r3.c",
+  "sed": "s|4u\\*(uint64_t)WAD_ONE|2u*(uint64_t)WAD_ONE|",
+  "outcome": "killed"
+ },
+ {
+  "name": "r3_a_sub_swapped",
+  "runner": "runr3",
+  "file": "breakthrough/r3.c",
+  "sed": "s|wad_sub_f(d.s,d.w,ovf)|wad_sub_f(d.w,d.s,ovf)|",
+  "outcome": "killed"
+ },
+ {
+  "name": "r3_range_bound",
+  "runner": "runr3",
+  "file": "breakthrough/r3.c",
+  "sed": "s|d.a<=WAD_ONE|d.a<WAD_ONE|",
+  "outcome": "killed"
+ },
+ {
+  "name": "r3_ok_feas_inverted",
+  "runner": "runr3",
+  "file": "breakthrough/r3.c",
+  "sed": "s|d.ok_feas=pred(|d.ok_feas=!pred(|",
+  "outcome": "killed"
+ },
+ {
+  "name": "r3_ok_min_wrap_regression",
+  "runner": "runr3",
+  "file": "breakthrough/r3.c",
+  "sed": "s|(d.s==0)\\|\\|!pred(|!pred(|",
+  "outcome": "killed"
+ }
+]

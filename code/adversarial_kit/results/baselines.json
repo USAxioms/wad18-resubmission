@@ -1,0 +1,83 @@
+{
+ "64-bit (wad_sub_f)": {
+  "ASan+UBSan (recover off)": {
+   "driver_ran_clean": true,
+   "vectors": 731146,
+   "oracle_mismatches": 26
+  },
+  "-O0 -ftrapv": {
+   "driver_ran_clean": true,
+   "vectors": 731146,
+   "oracle_mismatches": 26
+  },
+  "plain -O2 (reference run)": {
+   "driver_ran_clean": true,
+   "vectors": 731146,
+   "oracle_mismatches": 26
+  },
+  "static": {
+   "gcc -fanalyzer": {
+    "warnings": 0,
+    "locations": []
+   },
+   "-Wconversion -Wsign-conversion -Wshadow": {
+    "warnings": 0,
+    "locations": []
+   }
+  }
+ },
+ "128-bit (w128_sub_f)": {
+  "ASan+UBSan (recover off)": {
+   "driver_ran_clean": true,
+   "vectors": 831400,
+   "oracle_mismatches": 6263
+  },
+  "-O0 -ftrapv": {
+   "driver_ran_clean": true,
+   "vectors": 831400,
+   "oracle_mismatches": 6263
+  },
+  "plain -O2 (reference run)": {
+   "driver_ran_clean": true,
+   "vectors": 831400,
+   "oracle_mismatches": 6263
+  },
+  "static": {
+   "gcc -fanalyzer": {
+    "warnings": 0,
+    "locations": []
+   },
+   "-Wconversion -Wsign-conversion -Wshadow": {
+    "warnings": 0,
+    "locations": []
+   }
+  }
+ },
+ "R3 (r3_min_s)": {
+  "ASan+UBSan (recover off)": {
+   "driver_ran_clean": true,
+   "vectors": 1498222,
+   "oracle_mismatches": 158559
+  },
+  "-O0 -ftrapv": {
+   "driver_ran_clean": true,
+   "vectors": 1498222,
+   "oracle_mismatches": 158559
+  },
+  "plain -O2 (reference run)": {
+   "driver_ran_clean": true,
+   "vectors": 1498222,
+   "oracle_mismatches": 158559
+  },
+  "static": {
+   "gcc -fanalyzer": {
+    "warnings": 0,
+    "locations": []
+   },
+   "-Wconversion -Wsign-conversion -Wshadow": {
+    "warnings": 0,
+    "locations": []
+   }
+  }
+ }
+}
