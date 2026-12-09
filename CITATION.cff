@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software or verification package, please cite the companion IEEE Access manuscript and/or this artifact."
+type: software
+title: "WAD-18 Integer-Exact Fixed-Point Kernel Adversarial Verification Package"
+version: "v1.0.0"
+date-released: "2026-12-09"
+abstract: "Reproducibility and verification materials supporting 'Adversarial Verification of an Integer-Exact Fixed-Point Kernel: Exact-Oracle Testing, Mutation Accounting, Tamper Experiments, and Execution Cost' (IEEE Access), paired with Code Ocean capsule DOI 10.24433/CO.6455467.v1."
+authors:
+  - family-names: "Russell"
+    given-names: "Michael Aaron"
+    orcid: "https://orcid.org/0009-0001-3360-6709"
+    email: "MICHAEL@USAXIOMS.COM"
+    affiliation: "Universal Standard Axiom Corporation; Foundation for Aligned Intelligence, Truth, and Humanity"
+repository-code: "https://github.com/USAxioms/wad18-resubmission.git"
+identifiers:
+  - type: url
+    value: "https://doi.org/10.24433/CO.6455467.v1"
+    description: "Revised Code Ocean reproducibility capsule (45 sealed ledger entries; archive SHA-256 starting with 70453246255a64d3 and ending with e4149e83)"
+keywords:
+  - "WAD-18"
+  - "fixed-point arithmetic"
+  - "deterministic computing"
+  - "adversarial verification"
+  - "mutation testing"
+  - "reproducibility"
+preferred-citation:
+  type: article
+  title: "Adversarial Verification of an Integer-Exact Fixed-Point Kernel: Exact-Oracle Testing, Mutation Accounting, Tamper Experiments, and Execution Cost"
+  journal: "IEEE Access"
+  authors:
+    - family-names: "Russell"
+      given-names: "Michael Aaron"
+      orcid: "https://orcid.org/0009-0001-3360-6709"
